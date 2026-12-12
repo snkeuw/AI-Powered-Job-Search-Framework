@@ -14,6 +14,8 @@ COUNTRY_INDEED = "Poland"                # Country domain used for Indeed search
 HOURS_OLD = 700                          # Max job age in hours (900 = ~37 days; 72-168 recommended for daily runs)
 RESULTS_PER_QUERY = 25                    # Max offers requested per query per job board
 QUERY_DELAY_SECONDS = 5.0                # Pause between queries (seconds) to reduce LinkedIn 429 rate limits
+DESCRIPTION_DELAY_SECONDS = 3.0          # Pause between individual LinkedIn description fetches (seconds)
+DESCRIPTION_RETRY_DELAY_SECONDS = 10.0   # Backoff pause before retrying once after HTTP 429 (seconds)
 FETCH_DESCRIPTION = True                 # Fetch full job descriptions (slower, but needed for accurate AI scoring)
 DEFAULT_SEARCH_QUERIES = [               # Fallback queries used only when running collector.py standalone
     ("Quantitative Intern", "Poland"),

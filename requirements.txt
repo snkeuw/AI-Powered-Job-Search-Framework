@@ -3,3 +3,4 @@ python-dotenv
 pydantic
 python-jobspy
 requests
+beautifulsoup4

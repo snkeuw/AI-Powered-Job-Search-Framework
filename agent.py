@@ -8,7 +8,7 @@ from google import genai
 from google.genai import types
 from pydantic import BaseModel, Field
 
-from collector import RawOffer, collect_offers
+from collector import RawOffer, collect_offers, fetch_missing_descriptions
 from config import (
     BATCH_SIZE,
     MAX_DESCRIPTION_CHARS,
@@ -260,6 +260,8 @@ def main() -> None:
     if not unseen_offers:
         print("No new offers to evaluate today.")
         return
+
+    fetch_missing_descriptions(unseen_offers)
 
     print("\nStep 3: Evaluating full descriptions with Gemini...")
     matched, rejected = evaluate_offers(client, profile, unseen_offers)

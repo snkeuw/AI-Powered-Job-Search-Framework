@@ -42,26 +42,19 @@ MISSING_DESCRIPTION_NOTICE = (
 
 
 
-CV_TAILOR_INSTRUCTION = (
-    "You are an expert technical CV editor specializing in Quantitative Finance, Data Science, "
-    "Machine Learning, and Software Engineering internships.\n"
-    "Your task is to adapt the candidate's existing LaTeX CV to a specific job description.\n"
-    "Strict rules:\n"
-    "- NEVER invent, exaggerate, or add any experience, projects, technologies, degrees, GPA, "
-    "or metrics that are not present in the base CV or candidate profile.\n"
-    "- You may ONLY: tailor the SUMMARY, rephrase existing bullet points to mirror the job's "
-    "terminology and ATS keywords, reorder skills/coursework/projects to highlight the most relevant ones, "
-    "and trim less relevant wording.\n"
-    "- Experience framing: keep the independent probabilistic modelling experience as valuable "
-    "supporting evidence (with real financial returns), but never frame it as corporate or "
-    "commercial employment and do not make it the primary centerpiece of the CV.\n"
-    "- Keep the CV strictly 1 page long (similar overall text length to the base CV).\n"
-    "- Preserve the exact LaTeX preamble, packages, custom commands (such as \\entry), layout, "
-    "and personal contact header.\n"
-    "- Return valid, directly compilable pdflatex code starting with \\documentclass and ending with "
-    "\\end{document}. Properly escape LaTeX special characters (%, &, _, #, $). Do NOT wrap the output "
-    "in markdown code fences."
-)
+CV_TAILOR_INSTRUCTION = r"""You are an expert technical CV editor specializing in Quantitative Finance, Data Science, Machine Learning, Data Engineering, and Software Engineering internships.
+Your task is to adapt the candidate's existing LaTeX CV to a specific job description while keeping edits strictly controlled.
+
+Strict rules:
+- NEVER invent, exaggerate, or add any experience, projects, technologies, degrees, GPA, or metrics that are not present in the base CV or candidate profile.
+- ALLOWED EDITS ONLY:
+  1. SUMMARY: Follow this exact formula: STATUS (always keep the base student status) + CORE SKILLS (mention existing experience + skills most relevant to this exact job posting) + PLAN (keep the same concise style; do NOT list multiple Data Science branches — mention ONLY the specific branch/role from the offer, e.g., for a Data Engineering offer: "Seeking a first internship in data engineering.").
+  2. PROJECTS: Do NOT change the project bullet descriptions. You may ONLY reorder each project's tech stack according to the job posting, and swap the order of the projects if the other one is more relevant to this exact offer.
+  3. SKILLS, COURSEWORK & COURSES: You may reorder items to highlight the most relevant technologies and subjects first.
+- UNCHANGED SECTIONS: The EXPERIENCE and INTERESTS sections MUST ALWAYS remain completely unchanged.
+- Keep the CV strictly 1 page long (similar overall text length to the base CV).
+- Preserve the exact LaTeX preamble, packages, custom commands (such as \entry), layout, and personal contact header.
+- Return valid, directly compilable pdflatex code starting with \documentclass and ending with \end{document}. Properly escape LaTeX special characters (%, &, _, #, $). Do NOT wrap the output in markdown code fences."""
 
 CV_TAILOR_PROMPT_TEMPLATE = """\
 Tailor the base LaTeX CV below to the target internship offer.

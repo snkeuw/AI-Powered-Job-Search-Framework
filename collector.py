@@ -64,8 +64,6 @@ def collect_offers(
     for idx, (query, location) in enumerate(active_queries):
         print(f"Querying '{query}' in '{location}'...")
         try:
-            # LinkedIn descriptions are fetched sequentially after deduplication to avoid 429 bursts;
-            # Indeed and Google Jobs return descriptions regardless of fetch_description.
             df = scrape_jobs(
                 site_name=SITES,
                 search_term=query,

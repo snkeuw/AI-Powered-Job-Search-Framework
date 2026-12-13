@@ -1,4 +1,3 @@
-# === Query Planner Prompts ===
 
 PLANNER_INSTRUCTION = r"""You are a technical career search planner.
 Given a candidate profile, generate concise, high-signal job board search queries tailored for LinkedIn and Indeed. Focus strictly on internships/student roles."""
@@ -6,10 +5,9 @@ Given a candidate profile, generate concise, high-signal job board search querie
 PLANNER_PROMPT_TEMPLATE = r"""Generate exactly {num_queries} diverse, short job board search queries (2-4 words each) for LinkedIn and Indeed based on the candidate profile below.
 Cover the main target role families and include both the preferred city and broader country (for remote/nationwide internships).
 
-=== CANDIDATE PROFILE ===
+CANDIDATE PROFILE
 {profile}"""
 
-# === Offer Evaluator Prompts ===
 
 EVALUATOR_INSTRUCTION = r"""You are a strict technical internship evaluator.
 Evaluate each candidate job listing against the candidate profile based on its full description.
@@ -21,15 +19,15 @@ Rules:
 EVALUATOR_PROMPT_TEMPLATE = r"""Today's date is {today}.
 Evaluate every offer below against the candidate profile. Return an evaluation for each offer_id.
 
-=== CANDIDATE PROFILE ===
+CANDIDATE PROFILE
 {profile}
 
-=== OFFERS TO EVALUATE ===
+OFFERS TO EVALUATE
 {offers_block}"""
 
 MISSING_DESCRIPTION_NOTICE = r"""[Full description unavailable — evaluate cautiously based on title, company, and location, and mention this in reason]"""
 
-# === CV Tailoring Prompts ===
+
 
 CV_TAILOR_INSTRUCTION = r"""You are an expert technical CV editor specializing in Quantitative Finance, Data Science, Machine Learning, Data Engineering, and Software Engineering internships.
 Your task is to adapt the candidate's existing LaTeX CV to a specific job description while keeping edits strictly controlled.
@@ -38,7 +36,7 @@ Strict rules:
 - NEVER invent, exaggerate, or add any experience, projects, technologies, degrees, GPA, or metrics that are not present in the base CV or candidate profile.
 - ALLOWED EDITS ONLY:
   1. SUMMARY: Follow this exact formula: STATUS (always keep the base student status) + CORE SKILLS (mention existing experience + skills most relevant to this exact job posting) + PLAN (keep the same concise style; do NOT list multiple Data Science branches — mention ONLY the specific branch/role from the offer, e.g., for a Data Engineering offer: "Seeking a first internship in data engineering." 
-  Dont get too specific tho, example: seeking first internship in credit risk modelling sounds too funny, replace with financial engineering or fintech or other matching word).
+  SUMMARY: Dont get too specific tho, example: seeking first internship in credit risk modelling sounds too funny, replace with financial engineering or fintech or other matching word, vary between these: fintech, financial engineering, data science, data analytics, data engineering.
   2. PROJECTS: Do NOT change the project bullet descriptions. You may ONLY reorder each project's tech stack according to the job posting, and swap the order of the projects if the other one is more relevant to this exact offer.
   3. SKILLS, COURSEWORK & COURSES: You may reorder items to highlight the most relevant technologies and subjects first.
 - UNCHANGED SECTIONS: The EXPERIENCE and INTERESTS sections MUST ALWAYS remain completely unchanged.
@@ -53,11 +51,11 @@ Title: {title}
 Company: {company}
 Location: {location} ({work_mode})
 
-=== FULL JOB DESCRIPTION ===
+FULL JOB DESCRIPTION
 {description}
 
-=== CANDIDATE PROFILE (ADDITIONAL VERIFIED FACTS) ===
+CANDIDATE PROFILE (ADDITIONAL VERIFIED FACTS)
 {profile}
 
-=== BASE LATEX CV ===
+BASE LATEX CV
 {base_cv}"""

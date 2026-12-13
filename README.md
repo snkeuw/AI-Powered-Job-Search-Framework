@@ -28,3 +28,6 @@ I wanted to learn more about working with AI through APIs. As always, I wanted t
 <p align="center">
   <img src="https://github.com/user-attachments/assets/b375167f-3cc4-429e-974b-a272c5724859" alt="Discord tailored CV PDF example" width="480" />
 </p>
+<p align="center">
+  <sub>(Old version shown, doesn't rephrase descriptions anymore)</sub>
+</p>

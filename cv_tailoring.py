@@ -111,6 +111,7 @@ def compile_latex_to_pdf(latex_code: str) -> bytes:
 def generate_tailored_cv(
     offer_id: int | None = None,
     custom_description: str | None = None,
+    custom_label: str | None = None,
 ) -> tuple[SavedOffer, bytes, str, list[str]]:
     """Tailor cv.tex for an offer ID and/or custom description and return (offer, pdf_bytes, latex_code, changes)."""
     cleaned_desc = (custom_description or "").strip()
@@ -128,13 +129,14 @@ def generate_tailored_cv(
                 "Provide custom_description instead."
             )
     else:
+        label = (custom_label or "").strip()
         description = cleaned_desc
         offer = SavedOffer(
             date_added=date.today().isoformat(),
             date_posted="",
             score=0,
-            title="Custom Offer",
-            company="Custom",
+            title=label or "Custom Offer",
+            company=label or "Custom",
             location="See description",
             work_mode="Unknown",
             reason="",
@@ -166,11 +168,18 @@ if __name__ == "__main__":
     custom_desc = os.getenv("CUSTOM_DESCRIPTION", "").strip()
 
     target_id: int | None = None
+    custom_label: str | None = None
     if raw_id:
         try:
             target_id = int(raw_id)
         except ValueError:
-            raise SystemExit(f"Invalid offer ID: {raw_id!r}. Expected an integer.")
+            if custom_desc:
+                custom_label = raw_id
+            else:
+                raise SystemExit(
+                    f"Invalid offer ID: {raw_id!r}. Pass a numeric ID from offers.csv, "
+                    f"or provide custom_description to use {raw_id!r} as a custom label."
+                )
 
     if target_id is None and not custom_desc:
         raise SystemExit(
@@ -180,8 +189,14 @@ if __name__ == "__main__":
     offer, pdf_data, _latex, changes = generate_tailored_cv(
         offer_id=target_id,
         custom_description=custom_desc or None,
+        custom_label=custom_label,
     )
-    target_label = f"offer #{target_id}" if target_id is not None else "custom offer"
+    if target_id is not None:
+        target_label = f"offer #{target_id}"
+    elif custom_label:
+        target_label = f"custom offer '{custom_label}'"
+    else:
+        target_label = "custom offer"
     print(f"Generated tailored CV PDF for {target_label} ({len(pdf_data)} bytes).")
     if changes:
         print("\nChanges summary:")

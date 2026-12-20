@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       offer_id:
-        description: "Offer ID from offers.csv / Discord (optional if pasting description below)"
+        description: "Numeric offer ID from offers.csv (e.g. 5) OR a custom label (e.g. ING) when pasting a description below"
         required: false
         type: string
       custom_description:
